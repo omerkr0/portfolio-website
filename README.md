@@ -41,3 +41,9 @@ node tests/browser-smoke.cjs
 ```
 
 The smoke test checks navigation, filtering, case study expansion, image rendering and layout at three viewport sizes. External requests are blocked. These tests do not send actual messages.
+
+## Language support
+
+EN/TR translations live in `src/i18n.js`. Switch languages from the header; the selection is stored locally when browser storage is available and the browser language is the initial default. The current page, open case studies, and selected project filter stay in place while translating. The public product/repository links lead to their own pages; pull request links are separately labeled as proposed changes rather than published outcomes.
+
+The optional test `tests/contact-browser.cjs` requires a separate local build with fake public EmailJS identifiers (`fake-service`, `fake-template`, `fake-key`) on port 4362. It intercepts all external requests and verifies localized validation, retry, and success/error messages without sending real email.

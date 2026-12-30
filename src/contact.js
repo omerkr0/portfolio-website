@@ -1,10 +1,16 @@
 export const emptyForm = { name: '', email: '', message: '' }
 
-export function validateContact(fields) {
+const defaultMessages = {
+  nameError: 'Enter a name of 1–100 characters.',
+  emailError: 'Enter a valid email address.',
+  messageError: 'Enter a message of 1–2,000 characters.',
+}
+
+export function validateContact(fields, messages = defaultMessages) {
   const errors = {}
-  if (!fields.name.trim() || fields.name.trim().length > 100) errors.name = 'Enter a name of 1–100 characters.'
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim()) || fields.email.length > 254) errors.email = 'Enter a valid email address.'
-  if (!fields.message.trim() || fields.message.trim().length > 2000) errors.message = 'Enter a message of 1–2,000 characters.'
+  if (!fields.name.trim() || fields.name.trim().length > 100) errors.name = messages.nameError
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim()) || fields.email.length > 254) errors.email = messages.emailError
+  if (!fields.message.trim() || fields.message.trim().length > 2000) errors.message = messages.messageError
   return errors
 }
 

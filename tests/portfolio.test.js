@@ -57,3 +57,29 @@ test('contact does not send invalid or unconfigured requests and rejects failed 
   await assert.rejects(sendContact(config, valid, request), /could not be sent/)
   assert.equal(calls, 1)
 })
+
+import { strings, localProject, resolveLanguage, localTimeline, categoryLabel } from '../src/i18n.js'
+import { timeline } from '../src/data.js'
+
+test('language preference handles saved choice, Turkish browser language and defaults', () => {
+  assert.equal(resolveLanguage('en','tr-TR'), 'en')
+  assert.equal(resolveLanguage('tr','en-US'), 'tr')
+  assert.equal(resolveLanguage('invalid','tr-TR'), 'tr')
+  assert.equal(resolveLanguage(null, 'en-US'), 'en')
+  assert.equal(resolveLanguage(null), 'en')
+})
+
+test('both languages cover all localized labels, project content and timeline', () => {
+  assert.deepEqual(Object.keys(strings.en).sort(),Object.keys(strings.tr).sort())
+  assert.equal(categoryLabel('All projects',strings.tr),'Tüm projeler')
+  assert.equal(strings.tr.projectsCount(5),'5 proje')
+  const fields=['label','description','problem','approach','evidence','graphicTitle']
+  for (const project of projects) {
+    const localized=localProject(project,'tr')
+    for(const field of fields) assert.notEqual(localized[field],project[field],`${project.id} ${field}`)
+    assert.equal(localized.graphicSteps.length,project.graphicSteps.length)
+    assert.equal(localized.github||localized.live, project.github||project.live)
+  }
+  assert.equal(localTimeline(timeline,'tr').length,timeline.length)
+  assert.equal(validateContact({name:'',email:'a',message:''},strings.tr).email,strings.tr.emailError)
+})
