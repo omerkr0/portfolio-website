@@ -1,13 +1,11 @@
-function Footer() {
+import { github } from '../data'
+
+export default function Footer() {
   return (
-    <footer className="bg-gray-800 text-white py-6">
-      <div className="container mx-auto text-center">
-        <p>
-          &copy; {new Date().getFullYear()} Ömer Karaman Tüm hakları saklıdır.
-        </p>
-      </div>
+    <footer className="shell footer">
+      <p>© {new Date().getFullYear()} Ömer Karaman</p>
+      <p>Designed and built with React.</p>
+      <a href={github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </footer>
   )
 }
-
-export default Footer

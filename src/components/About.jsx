@@ -1,36 +1,22 @@
-import img from '../../public/assets/img.png'
+import { timeline } from '../data'
 
-function About() {
+export default function About() {
   return (
-    <div
-      id="about"
-      className="flex flex-col midlarge:flex-row  justify-center items-center mt-28"
-    >
-      <img
-        className="w-96 midlarge:w-auto lg:h-64"
-        src={img}
-      />
-      <div className="lg:max-w-lg sm:max-w-md max-w-md ml-5">
-        <h2 className="mt-4 text-sm font-bold text-center midlarge:text-left lg:text-sm">
-          ABOUT ME
-        </h2>
-        <h3 className="font-semibold text-base mt-2 mb-3 lg:text-lg text-center midlarge:text-left">
-          I am a front-end developer who loves to learn and improve, always
-          looking for new challenges and opportunities.🚀
-        </h3>
-        <p className="text-center midlarge:text-left  text-sm font-medium  text-slate-600 lg:text-base">
-          Hello! I&apos;m Omer, a software developer who is constantly improving
-          myself in the field of front-end development. I work with technologies
-          such as HTML, CSS, JavaScript, React, Bootstrap and Tailwind CSS and
-          develop projects using the modern front-end framework React. Through
-          personal projects and online courses I keep myself updated and
-          constantly learn new skills. I love coding because it makes me happy
-          to see the websites I design come to life and be used in the real
-          world.
-        </p>
+    <section id="about" className="shell section about" aria-labelledby="about-title">
+      <div>
+        <p className="eyebrow">02 / BACKGROUND</p>
+        <h2 id="about-title">Engineering with<br />a product mindset.</h2>
+        <p className="section-lede">I started with frontend development, then expanded into APIs, databases and end-to-end product development.</p>
+        <p className="section-lede">Building ReturnSaver AI independently taught me to connect user experience with data and backend decisions, so I approach both the interface and what happens behind it.</p>
       </div>
-    </div>
+      <ol className="timeline" aria-label="Education and professional background">
+        {timeline.map(item => (
+          <li key={item.name}>
+            <span className="timeline-date">{item.date}</span>
+            <div><h3>{item.name}</h3><p className="timeline-role">{item.role}</p><p>{item.detail}</p></div>
+          </li>
+        ))}
+      </ol>
+    </section>
   )
 }
-
-export default About

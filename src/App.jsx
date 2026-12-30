@@ -1,28 +1,24 @@
-import Header from './components/Header'
-import Footer from './components/Footer'
-import Skills from './components/Skills'
 import Navbar from './components/Navbar'
-import About from './components/About'
+import Header from './components/Header'
 import Projects from './components/Projects'
+import About from './components/About'
+import Skills from './components/Skills'
 import Contact from './components/Contact'
-import { PortfolioContextProvider } from './context/PortfolioContext'
+import Footer from './components/Footer'
 
-const App = () => {
+export default function App() {
   return (
-    <PortfolioContextProvider>
-      <div>
-        <Navbar />
-        <main>
-          <Header />
-          <Skills />
-          <About />
-          <Projects />
-          <Contact />
-        </main>
-        <Footer />
-      </div>
-    </PortfolioContextProvider>
+    <>
+      <a className="skip-link" href="#main">Skip to main content</a>
+      <Navbar />
+      <main id="main">
+        <Header />
+        <Projects />
+        <About />
+        <Skills />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   )
 }
-
-export default App
