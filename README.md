@@ -4,7 +4,7 @@ A responsive React + Vite portfolio featuring a live product and selected reposi
 
 ## Run locally
 
-Requires Node.js 18+ and npm.
+Requires Node.js 24.x and npm.
 
 ```sh
 npm ci
