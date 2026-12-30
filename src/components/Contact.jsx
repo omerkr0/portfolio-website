@@ -1,125 +1,81 @@
 import { useState } from 'react'
-import axios from 'axios'
+import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa'
+import { github } from '../data'
+import { emptyForm, sendContact, validateContact } from '../contact'
+import { useLanguage } from '../language'
 
-function Contact() {
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [message, setMessage] = useState('')
-  const [sumbitMessage, setSumbitMessage] = useState('')
+const config = {
+  service: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+  template: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+}
+const ready = Boolean(config.service && config.template && config.publicKey)
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
+export default function Contact() {
+  const { t } = useLanguage()
+  const [fields, setFields] = useState(emptyForm)
+  const [invalidFields, setInvalidFields] = useState([])
+  const [status, setStatus] = useState('')
 
-    const serviceId = 'service_e3blt8j'
-    const templateId = 'template_km29r6d'
-    const publicKey = 'Cg0QZUas9NenW0HJ-'
+  const update = event => {
+    const { name, value } = event.target
+    setFields(previous => ({ ...previous, [name]: value }))
+    setInvalidFields(previous => previous.filter(key => key !== name))
+  }
 
-    const data = {
-      service_id: serviceId,
-      template_id: templateId,
-      user_id: publicKey,
-      template_params: {
-        from_name: name,
-        from_email: email,
-        to_name: 'Ömer Karaman',
-        message: message,
-      },
+  async function submit(event) {
+    event.preventDefault()
+    if (status === 'pending') return
+    const messages = validateContact(fields, t)
+    setInvalidFields(Object.keys(messages))
+    if (Object.keys(messages).length) {
+      setStatus('invalid')
+      return
     }
-
+    setStatus('pending')
     try {
-      const res = await axios.post(
-        'https://api.emailjs.com/api/v1.0/email/send',
-        data,
-      )
-      console.log(res.data)
-      setName('')
-      setEmail('')
-      setMessage('')
-      setSumbitMessage('Mesajınız gönderildi 🚀')
-      setTimeout(() => setSumbitMessage(''), 2000)
-    } catch (error) {
-      console.error(error)
+      await sendContact(config, fields)
+      setFields(emptyForm)
+      setStatus('success')
+    } catch {
+      setStatus('failed')
     }
   }
 
   return (
-    <section id="contact" className="bg-white">
-      <div className="py-8 lg:py-8 px-4 mx-auto max-w-screen-md">
-        <h2 className="mb-4 text-4xl tracking-tight font-extrabold text-center text-gray-900">
-          Contact Us
-        </h2>
-        <p className="mb-8 lg:mb-8 font-normal text-center text-gray-500 sm:text-xl">
-          Contact me for cooperation and communication
-        </p>
-        {setSumbitMessage && (
-          <p
-            className="mb-2 font-semibold text-center text-green-500"
-            onSubmit={handleSubmit}
-          >
-            {sumbitMessage}
-          </p>
+    <section id="contact" className="shell section" aria-labelledby="contact-title">
+      <div className="contact-panel">
+        <div>
+          <p className="eyebrow">{t.contactTag}</p>
+          <h2 id="contact-title">{t.contactTitle}<br />{t.contactAccent}</h2>
+          <p>{t.contactIntro}</p>
+          <div className="actions">
+            <a className="button primary" href={github} target="_blank" rel="noopener noreferrer"><FaGithub aria-hidden="true" /> {t.githubProfile}<span className="sr-only">{t.newTab}</span></a>
+            <a href="https://returnsaver.co" className="button ghost" target="_blank" rel="noopener noreferrer">ReturnSaver AI <FaExternalLinkAlt aria-hidden="true" /><span className="sr-only">{t.newTab}</span></a>
+          </div>
+        </div>
+        {ready ? (
+          <form noValidate className="contact-form" onSubmit={submit}>
+            {[
+              { key: 'name', title: t.name, max: 100, type: 'text' },
+              { key: 'email', title: t.email, max: 254, type: 'email' },
+              { key: 'message', title: t.message, max: 2000 },
+            ].map(({ key, title, max, type }) => {
+              const invalid = invalidFields.includes(key)
+              const attrs = { id: key, name: key, value: fields[key], required: true, maxLength: max, disabled: status === 'pending', onChange: update, 'aria-invalid': invalid, 'aria-describedby': invalid ? key + '-error' : undefined }
+              return <div key={key} className="field">
+                <label htmlFor={key}>{title}</label>
+                {type ? <input {...attrs} type={type} autoComplete={key} /> : <textarea {...attrs} rows="5" />}
+                {invalid && <small id={key + '-error'} className="error">{t[key + 'Error']}</small>}
+              </div>
+            })}
+            <p className={'form-status ' + (['invalid','failed'].includes(status) ? 'error' : status)} role="status" aria-live="polite">{status ? t[status] : ''}</p>
+            <button className="button primary" type="submit" disabled={status === 'pending'}>{status === 'pending' ? t.sending : t.send}</button>
+          </form>
+        ) : (
+          <div className="contact-note"><span aria-hidden="true">↗</span><p>{t.contactNote}</p><small>{t.unavailable}</small></div>
         )}
-
-        <form onSubmit={handleSubmit} className="space-y-8">
-          <div>
-            <label
-              htmlFor="name"
-              className="block mb-2 text-sm font-medium text-gray-900"
-            >
-              Full name
-            </label>
-            <input
-              type="text"
-              placeholder="Full name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              className="block p-3 w-full text-sm text-gray-900 bg-gray-50 border border-gray-300 rounded-lg shadow-sm shadow-gray-400"
-            />
-          </div>
-          <div>
-            <label
-              className="block mb-2 text-sm font-medium text-gray-900"
-              htmlFor="email"
-            >
-              Email
-            </label>
-            <input
-              type="email"
-              placeholder="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="shadow-sm shadow-gray-400 bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg w-full p-3 "
-              required
-            />
-          </div>
-          <div className="sm:col-span-2">
-            <label
-              htmlFor="message"
-              className="block mb-2 text-sm font-medium text-gray-900"
-            >
-              Message
-            </label>
-            <textarea
-              rows="6"
-              className="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 border border-gray-300 rounded-lg shadow-sm shadow-gray-400"
-              placeholder="Leave a comment..."
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              required
-            ></textarea>
-          </div>
-          <div className="flex justify-center items-center">
-            <button
-              type="sumbit"
-              className="py-3 px-5 text-sm font-medium bg-white hover:bg-gray-300 border-2 border-gray-900 hover:border-gray-600 border-solid rounded-md shadow-gray-700 shadow-sm hover:shadow-lg hover:shadow-gray-700 text-center"
-            >
-              Send Message
-            </button>
-          </div>
-        </form>
       </div>
     </section>
   )
 }
-
-export default Contact

@@ -1,13 +1,13 @@
-function Footer() {
+import { github } from '../data'
+import { useLanguage } from '../language'
+
+export default function Footer() {
+  const { t } = useLanguage()
   return (
-    <footer className="bg-gray-800 text-white py-6">
-      <div className="container mx-auto text-center">
-        <p>
-          &copy; {new Date().getFullYear()} Ömer Karaman Tüm hakları saklıdır.
-        </p>
-      </div>
+    <footer className="shell footer">
+      <p>© {new Date().getFullYear()} Ömer Karaman</p>
+      <p>{t.footer}</p>
+      <a href={github + '/portfolio-website'} target="_blank" rel="noopener noreferrer">{t.thisPortfolio} ↗<span className="sr-only">{t.newTab}</span></a>
     </footer>
   )
 }
-
-export default Footer

@@ -1,29 +1,23 @@
-import { FaBootstrap, FaCss3, FaHtml5, FaJs, FaReact } from 'react-icons/fa'
+import { skills } from '../data'
+import { useLanguage } from '../language'
 
-function Skills() {
-  const skillsList = [
-    { id: 1, title: 'HTML', icon: <FaHtml5 className="text-red-500" /> },
-    { id: 2, title: 'CSS', icon: <FaCss3 className="text-blue-500" /> },
-    { id: 3, title: 'JavaScript', icon: <FaJs className="text-yellow-400" /> },
-    { id: 4, title: 'React', icon: <FaReact className="text-blue-600" /> },
-    { id: 5,title: 'Bootstrap',icon: <FaBootstrap className="text-purple-600" /> }
-  ]
-
+export default function Skills() {
+  const { t } = useLanguage()
+  const headings = [t.interfaces, t.services, t.development]
   return (
-    <div id='skills' className="container mx-auto mt-32 text-center">
-      <h2 className="text-2xl font-semibold mb-14">Skills</h2>
-      <div className="grid grid-cols-5  midlarge:mx-56 sm:mx-10 gap-0.5 sm:gap-4 ">
-        {skillsList.map((skill) => (
-          <div key={skill.id} className="flex flex-col items-center">
-            <div className="lg:text-4xl md:text-3xl sm:text-2xl text-2xl">
-              {skill.icon}
-            </div>
-            <div className="mt-3 font-semibold">{skill.title}</div>
-          </div>
+    <section id="skills" className="shell section" aria-labelledby="skills-title">
+      <div className="section-header">
+        <div><p className="eyebrow">{t.toolkit}</p><h2 id="skills-title">{t.techHeading}</h2></div>
+      </div>
+      <div className="skill-grid">
+        {skills.map((group, index) => (
+          <article className="skill-group" key={group.title}>
+            <p className="eyebrow">0{index + 1}</p>
+            <h3>{headings[index]}</h3>
+            <ul className="tags">{group.items.map(item => <li key={item}>{item}</li>)}</ul>
+          </article>
         ))}
       </div>
-    </div>
+    </section>
   )
 }
-
-export default Skills

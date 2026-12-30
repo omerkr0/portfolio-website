@@ -1,36 +1,25 @@
-import img from '../../public/assets/img.png'
+import { timeline } from '../data'
+import { localTimeline } from '../i18n'
+import { useLanguage } from '../language'
 
-function About() {
+export default function About() {
+  const { language, t } = useLanguage()
   return (
-    <div
-      id="about"
-      className="flex flex-col midlarge:flex-row  justify-center items-center mt-28"
-    >
-      <img
-        className="w-96 midlarge:w-auto lg:h-64"
-        src={img}
-      />
-      <div className="lg:max-w-lg sm:max-w-md max-w-md ml-5">
-        <h2 className="mt-4 text-sm font-bold text-center midlarge:text-left lg:text-sm">
-          ABOUT ME
-        </h2>
-        <h3 className="font-semibold text-base mt-2 mb-3 lg:text-lg text-center midlarge:text-left">
-          I am a front-end developer who loves to learn and improve, always
-          looking for new challenges and opportunities.🚀
-        </h3>
-        <p className="text-center midlarge:text-left  text-sm font-medium  text-slate-600 lg:text-base">
-          Hello! I&apos;m Omer, a software developer who is constantly improving
-          myself in the field of front-end development. I work with technologies
-          such as HTML, CSS, JavaScript, React, Bootstrap and Tailwind CSS and
-          develop projects using the modern front-end framework React. Through
-          personal projects and online courses I keep myself updated and
-          constantly learn new skills. I love coding because it makes me happy
-          to see the websites I design come to life and be used in the real
-          world.
-        </p>
+    <section id="about" className="shell section about" aria-labelledby="about-title">
+      <div>
+        <p className="eyebrow">{t.backgroundLabel}</p>
+        <h2 id="about-title">{t.backgroundTitle}<br />{t.backgroundAccent}</h2>
+        <p className="section-lede">{t.backgroundA}</p>
+        <p className="section-lede">{t.backgroundB}</p>
       </div>
-    </div>
+      <ol className="timeline" aria-label={t.timeline}>
+        {localTimeline(timeline, language).map(item => (
+          <li key={item.name}>
+            <span className="timeline-date">{item.date}</span>
+            <div><h3>{item.name}</h3><p className="timeline-role">{item.role}</p><p>{item.detail}</p></div>
+          </li>
+        ))}
+      </ol>
+    </section>
   )
 }
-
-export default About
